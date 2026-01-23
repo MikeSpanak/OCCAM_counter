@@ -1,11 +1,657 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>OCCAM_counter</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Primary Meta Tags -->
+  <!-- TODO: Replace with your paper title and author names -->
+  <meta name="title" content="OCCAM">
+  <!-- TODO: Write a compelling 150-160 character description of your research -->
+  <meta name="description" content="INSERT DESCRIPTION KAZ">
+  <!-- TODO: Add 5-10 relevant keywords for your research area -->
+  <meta name="keywords" content="object counting, class-agnostic, multi-class, training-free, prior-free, exemplar-free, Segment Anything Model (SAM), FINCH">
+  <!-- TODO: List all authors -->
+  <!-- <meta name="author" content="Michail Spanakis"> -->
+  <meta name="author" content="Michail Spanakis, Iason Oikonomidis, Antonis Argyros">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <!-- TODO: Replace with your institution or lab name -->
+  <meta property="og:site_name" content="University of Crete, Computer Science Department">
+  <!-- TODO: Same as paper title above -->
+  <meta property="og:title" content="OCCAM: Class-Agnostic, Training-Free, Prior-Free and Multi-Class Object Counting">
+  <!-- TODO: Same as description above -->
+  <meta property="og:description" content="INSERT DESCRIPTION KAZ">
+  <!-- TODO: Replace with your actual website URL -->
+  <meta property="og:url" content="https://mikespanak.github.io/projects/OCCAM_COUNTER">
+  <!-- TODO: Create a 1200x630px preview image and update path -->
+  <meta property="og:image" content="TODO KAZ https://mikespanak.github.io/projects/OCCAM_COUNTER/images/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Open-Vocabulary Image Segmentation Algorithms with Deep Neural Networks - Research Preview">
+  <meta property="article:published_time" content="2024-01-01T00:00:00.000Z">
+  <meta property="article:author" content="Ioannis Kaziales">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="computer vision">
+  <meta property="article:tag" content="semantic image segmentation">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- TODO: Replace with your lab/institution Twitter handle -->
+  <meta name="twitter:site" content="@YOUR_TWITTER_HANDLE">
+  <!-- TODO: Replace with first author's Twitter handle -->
+  <meta name="twitter:creator" content="@AUTHOR_TWITTER_HANDLE">
+  <!-- TODO: Same as paper title above -->
+  <meta name="twitter:title" content="PAPER_TITLE">
+  <!-- TODO: Same as description above -->
+  <meta name="twitter:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
+  <!-- TODO: Same as social preview image above -->
+  <meta name="twitter:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
+  <meta name="twitter:image:alt" content="PAPER_TITLE - Research Preview">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="Open-Vocabulary Image Segmentation Algorithms with Deep Neural Networks">
+  <meta name="citation_author" content="Kaziales, Ioannis">
+  <meta name="citation_author" content="SECOND_AUTHOR_LAST, SECOND_AUTHOR_FIRST">
+  <meta name="citation_publication_date" content="2024">
+  <meta name="citation_conference_title" content="CONFERENCE_NAME">
+  <meta name="citation_pdf_url" content="https://YOUR_DOMAIN.com/static/pdfs/paper.pdf">
+  
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#ff8c42">
+  <meta name="msapplication-TileColor" content="#ff8c42">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://documentcloud.adobe.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+
+  <!-- TODO: Replace with your paper title and authors -->
+  <title>OCCAM</title>
+  
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <link rel="apple-touch-icon" href="images/favicon.ico">
+  
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="style/css/bulma.min.css">
+  <link rel="stylesheet" href="style/css/index.css">
+  
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="style/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="style/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="style/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="style/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="style/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="style/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+  
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="style/js/fontawesome.all.min.js"></script>
+  <script defer src="style/js/bulma-carousel.min.js"></script>
+  <script defer src="style/js/bulma-slider.min.js"></script>
+  <script defer src="style/js/index.js"></script>
+  
+  <!-- Custom styles -->
+  <style>
+    .pipeline-image {
+      transition: transform 0.8s ease;
+      cursor: zoom-in;
+    }
+    
+    .pipeline-image:hover {
+      transform: scale(1.5);
+      z-index: 100;
+      position: relative;
+    }
+  </style>
+  
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "PAPER_TITLE",
+    "description": "BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "FIRST_AUTHOR_NAME",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "INSTITUTION_NAME"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "SECOND_AUTHOR_NAME",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "INSTITUTION_NAME"
+        }
+      }
+    ],
+    "datePublished": "2024-01-01",
+    "publisher": {
+      "@type": "Organization",
+      "name": "CONFERENCE_OR_JOURNAL_NAME"
+    },
+    "url": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE",
+    "image": "https://YOUR_DOMAIN.com/static/images/social_preview.png",
+    "keywords": ["KEYWORD1", "KEYWORD2", "KEYWORD3", "machine learning", "computer vision"],
+    "abstract": "FULL_ABSTRACT_TEXT_HERE",
+    "citation": "BIBTEX_CITATION_HERE",
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mainEntity": {
+      "@type": "WebPage",
+      "@id": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE"
+    },
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "RESEARCH_AREA_1"
+      },
+      {
+        "@type": "Thing", 
+        "name": "RESEARCH_AREA_2"
+      }
+    ]
+  }
+  </script>
+  
+  <!-- Website/Organization Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "INSTITUTION_OR_LAB_NAME",
+    "url": "https://YOUR_INSTITUTION_WEBSITE.com",
+    "logo": "https://YOUR_DOMAIN.com/static/images/favicon.ico",
+    "sameAs": [
+      "https://twitter.com/YOUR_TWITTER_HANDLE",
+      "https://github.com/YOUR_GITHUB_USERNAME"
+    ]
+  }
+  </script>
 </head>
 <body>
-  <h1>Project page for OCCAM: Class-Agnostic, Training-Free, Prior-Free and Multi-Class Object Counting</h1>
-  <p>Coming Soon...</p>
-</body>
-</html>
+
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- More Works Dropdown - commented by KAZ -->
+  <!-- <div class="more-works-container">
+    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
+      <i class="fas fa-flask"></i>
+      More Works
+      <i class="fas fa-chevron-down dropdown-arrow"></i>
+    </button>
+    <div class="more-works-dropdown" id="moreWorksDropdown">
+      <div class="dropdown-header">
+        <h4>More Works from Our Lab</h4>
+        <button class="close-btn" onclick="toggleMoreWorks()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="works-list">
+        <!- - TODO: Replace with your lab's related works - ->
+        <a href="https://arxiv.org/abs/PAPER_ID_1" class="work-item" target="_blank">
+          <div class="work-info">
+            <!- - TODO: Replace with actual paper title - ->
+            <h5>Paper Title 1</h5>
+            <!- - TODO: Replace with brief description - ->
+            <p>Brief description of the work and its main contribution.</p>
+            <!- - TODO: Replace with venue and year - ->
+            <span class="work-venue">Conference/Journal 2024</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+        <!- - TODO: Add more related works or remove extra items - ->
+        <a href="https://arxiv.org/abs/PAPER_ID_2" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>Paper Title 2</h5>
+            <p>Brief description of the work and its main contribution.</p>
+            <span class="work-venue">Conference/Journal 2023</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+        <a href="https://arxiv.org/abs/PAPER_ID_3" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>Paper Title 3</h5>
+            <p>Brief description of the work and its main contribution.</p>
+            <span class="work-venue">Conference/Journal 2023</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+      </div>
+    </div>
+  </div> -->
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <!-- TODO: Replace with your paper title -->
+            <h1 class="title is-1 publication-title">OCCAM: Class-Agnostic, Training-Free, Prior-Free and Multi-Class Object Counting</h1>
+            <!-- Original publication author block - commented for potential future publication -->
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://orcid.org/0009-0000-9160-6566" target="_blank">Michail Spanakis</a><sup>1,2</sup>,</span>
+                <span class="author-block">
+                  <a href="https://orcid.org/0000-0002-9503-3723" target="_blank">Iason Oikonomidis</a><sup>2</sup>,</span>
+                  <span class="author-block">
+                    <a href="https://orcid.org/0000-0001-8230-3192" target="_blank">Antonis Argyros</a><sup>1,2</sup>
+                  </span>
+                  </div>
+
+                  <div class="is-size-5 publication-authors">
+                    <span class="author-block"><sup>1</sup> Computer Science Department, University of Crete, Heraklion, Greece</span>
+                    <span class="author-block"><sup>2</sup> Institute of Computer Science (ICS), Foundation for Research & Technology - Hellas (FORTH), Heraklion, Greece</span>
+                    <!-- <span class="eql-cntrb"><br><sup>1</sup>Computer Science Department, University of Crete, Heraklion, Greece</span> -->
+                  </div>
+
+            <!-- MSc Thesis author block
+            <div class="is-size-2 publication-authors">
+              <! -- Student author -- >
+              <span class="author-block">
+                <a href="https://johnnykaz.github.io/" target="_blank">Ioannis Kaziales</a>
+              </span>
+            </div>
+            <div class="is-size-5 publication-authors">
+              <!- - Institution -- >
+              <span class="author-block">University of Crete, Computer Science Department</span>
+            </div>
+            <div class="is-size-5 publication-authors" style="margin-top: 1rem;">
+              <! -- Thesis supervisor -- >
+              <span class="author-block">
+                <strong>Thesis Supervisor:</strong>
+                <a href="https://www.csd.uoc.gr/~komod/" target="_blank">Nikos Komodakis</a>
+              </span>
+            </div> -->
+
+                  <div class="column has-text-centered">
+                    <div class="publication-links">
+                         <!-- TODO: Update with your arXiv paper ID -->
+                      <span class="link-block">
+                        <a href="https://arxiv.org/pdf/2601.13871" target="_blank"
+                        class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                          <i class="fas fa-file-pdf"></i>
+                        </span>
+                        <span>Paper</span>
+                      </a>
+                    </span>
+
+                    <!-- TODO: Add your supplementary material PDF or remove this section -->
+                    <!-- <span class="link-block">
+                      <a href="#" target="_blank"
+                      class="external-link button is-normal is-rounded is-dark">
+                      <span class="icon">
+                        <i class="fas fa-file-pdf"></i>
+                      </span>
+                      <span>Supplementary</span>
+                    </a>
+                  </span> -->
+
+                  <!-- TODO: Replace with your GitHub repository URL -->
+                  <span class="link-block">
+                    <a href="#" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code (soon)</span>
+                  </a>
+                </span>
+
+                <!-- TODO: Update with your arXiv paper ID -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2601.13871" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaser Image -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <!-- TODO: Replace with your teaser image -->
+      <div class="has-text-centered">
+        <img src="images/Teaser_Image.png" alt="OCCAM Teaser Image" style="max-width: 100%; height: auto;">
+        <!-- TODO: Replace with your image description -->
+        <h2 class="subtitle" style="max-width: 70%; margin: 1rem auto 0;">
+          We propose a class-agnostic multi-class object counting approach that takes as input an RGB image and outputs a count of object instances per detected class.
+        </h2>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End teaser image -->
+
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <!-- TODO: Replace with your paper abstract -->
+          <p>
+            Class-Agnostic object Counting (CAC) involves counting instances of objects from arbitrary classes within an image. Due to its practical importance, CAC has received increasing attention in recent years. Most existing methods assume a single object class per image, rely on extensive training of large deep learning models and address the problem by incorporating additional information, such as visual exemplars or text prompts. In this paper, we present <strong>OCCAM</strong>, the first training-free approach to CAC that operates without the need of any supplementary information. Moreover, our approach addresses the multi-class variant of the problem, as it is capable of counting the object instances in each and every class among arbitrary object classes within an image. We leverage Segment Anything Model 2 (SAM2), a foundation model, and a custom threshold-based variant of the First Integer Neighbor Clustering Hierarchy (FINCH) algorithm to achieve competitive performance on widely used benchmark datasets, FSC-147 and CARPK. We propose a synthetic multi-class dataset and F1 score as a more suitable evaluation metric.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+
+<!-- Paper Methodology -->
+<section class="section hero">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Methodology</h2>
+        </div>
+      </div>
+      <!-- TODO: Replace with your pipeline image -->
+      <div class="has-text-centered">
+        <img src="images/Pipeline.svg" alt="OCCAM Pipeline Image" class="pipeline-image" style="max-width: 100%; height: auto;">
+        <!-- TODO: Replace with your image description -->
+        <h2 class="subtitle has-text-justified" style="max-width: 100%; margin: 4rem auto 0;">
+          Given an RGB image as input, a dense grid of seed points is constructed, which are passed to SAM2 to produce a collection of binary masks. These masks are then filtered to obtain a refined set of candidate object masks. Each candidate object mask is used to extract an aspect-ratio-preserving bounding box region, which is passed through ResNet50 to produce a feature vector. These vectors are then grouped using a custom threshold-based variant of FINCH algorithm, resulting in a final set of clusters.
+        </h2>
+      </div>
+    </div>
+  </div>
+
+
+</section>
+<!-- End Paper Methodology -->
+
+
+<!-- Image carousel -->
+<section class="hero is-small">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered">Qualitative Results</h2>
+      <div id="results-carousel" class="carousel results-carousel">
+      <!-- IMAGE 1 -->
+       <div class="item">
+        <!-- Supports both single image (carousel1.jpg) or before/after (carousel1_v1.jpg + carousel1_v2.jpg) -->
+        <div class="carousel-image-container" data-image-base="carousel1"></div>
+        <!-- <h2 class="subtitle has-text-centered">
+          A <span style="color: #d08922; font-weight: bold;">dinosaur</span> near <span style="color: #27b823; font-weight: bold;">plants</span> and a <span style="color: #ab5cb3; font-weight: bold;">building</span>.
+        </h2> -->
+      </div>
+      <!-- IMAGE 2 -->
+      <div class="item">
+        <div class="carousel-image-container" data-image-base="carousel2">
+        </div>
+        <!-- <h2 class="subtitle has-text-centered">
+          <span style="color: #3879f0; font-weight: bold;">John</span> is walking <span style="color: #8b41db; font-weight: bold;">Rex</span> with a <span style="color: #d12c0f; font-weight: bold;">leash</span>.
+        </h2> -->
+      </div>
+      <!-- IMAGE 3 -->
+      <div class="item">
+        <div class="carousel-image-container" data-image-base="carousel3">
+        </div>
+        <!-- <h2 class="subtitle has-text-centered">
+         <span style="color: #b53618; font-weight: bold;">Einstein</span> shaking hands with <span style="color: #0a5ca9; font-weight: bold;">Turing</span>.
+       </h2> -->
+     </div>
+    <!-- IMAGE 4 -->
+     <div class="item">
+      <div class="carousel-image-container" data-image-base="carousel4">
+      </div>
+      <!-- <h2 class="subtitle has-text-centered">
+        <span style="color: #e85916; font-weight: bold;">Pandas</span> near a wooden <span style="color: #282894; font-weight: bold;">structure</span>
+      </h2> -->
+    </div>
+    <!-- IMAGE 5 -->
+     <div class="item">
+      <div class="carousel-image-container" data-image-base="carousel5">
+      </div>
+      <!-- <h2 class="subtitle has-text-centered">
+        <span style="color: #d9b61c; font-weight: bold;">Person</span> is drinking from a <span style="color: #d0181e; font-weight: bold;">cup</span> and holding a <span style="color: #2B2BC4; font-weight: bold;">mug</span>.
+      </h2> -->
+    </div>
+    <!-- IMAGE 6 -->
+     <div class="item">
+      <div class="carousel-image-container" data-image-base="carousel6"></div>
+      <!-- <h2 class="subtitle has-text-centered">
+        a <span style="color: #ed7420; font-weight: bold;">plate</span> with <span style="color: #950D08; font-weight: bold;">bread</span>, <span style="color: #bd7aee; font-weight: bold;">fruits</span>, a <span style="color: #6af8d0; font-weight: bold;">fork</span> and <span style="color: #560ae2; font-weight: bold;">juice</span>
+      </h2> -->
+      </div>
+    <!-- IMAGE 7 -->
+     <div class="item">
+      <div class="carousel-image-container" data-image-base="carousel7"></div>
+      <!-- <h2 class="subtitle has-text-centered">
+        a <span style="color: #ed7420; font-weight: bold;">plate</span> with <span style="color: #950D08; font-weight: bold;">bread</span>, <span style="color: #bd7aee; font-weight: bold;">fruits</span>, a <span style="color: #6af8d0; font-weight: bold;">fork</span> and <span style="color: #560ae2; font-weight: bold;">juice</span>
+      </h2> -->
+      </div>
+    <!-- IMAGE 8 -->
+     <div class="item">
+      <div class="carousel-image-container" data-image-base="carousel8"></div>
+      <!-- <h2 class="subtitle has-text-centered">
+        a <span style="color: #ed7420; font-weight: bold;">plate</span> with <span style="color: #950D08; font-weight: bold;">bread</span>, <span style="color: #bd7aee; font-weight: bold;">fruits</span>, a <span style="color: #6af8d0; font-weight: bold;">fork</span> and <span style="color: #560ae2; font-weight: bold;">juice</span>
+      </h2> -->
+      </div>
+</div>
+</section>
+<!-- End image carousel -->
+
+
+<!-- Paper abstract -->
+<!-- <section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <!- - TODO: Replace with your paper abstract - ->
+          <p>
+            A central goal of computer vision is to grant machines a human-like understanding of the visual world. In the realm of semantic image segmentation, this translates to a particularly challenging task: outlining every object in an image with pixel-level precision while also assigning each region a meaningful, open-ended semantic label. This requires a delicate fusion of two core skills: precise spatial localization (knowing exactly <i>where</i> something is) and deep semantic comprehension (knowing <i>what</i> something is).
+          </p>
+          <p>
+            For the last decade, deep learning models, from CNNs to Transformers, have made remarkable progress in segmentation. However, their potential has been constrained by the expensive and time-consuming nature of manual image annotation. As a result, most state-of-the-art systems are trained in a fully-supervised manner on datasets with a restricted and predefined "closed set" of categories. This fundamental limitation hinders their application in the real world, as they fail to recognize any concept outside their fixed vocabulary.
+          </p>
+          <p>
+            To address this limitation, a recent paradigm shift towards open-vocabulary systems has emerged. Fueled by powerful large-scale foundation models, these new approaches allow image segmentation based on arbitrary free-form text prompts. Yet, this shift has revealed a new challenge: a trade-off between semantic richness and spatial accuracy. The most powerful models often excel at one of these skills at the expense of the other, creating a bottleneck for truly comprehensive visual understanding.
+          </p>
+          <p>
+            This thesis argues that a promising solution to this bottleneck lies in the field of generative AI, introducing our approach, <strong>SPADE</strong> (<b>S</b>emantic <b>P</b>arsing with <b>A</b>ttention and <b>D</b>iffusion <b>E</b>mbeddings). Text-to-image diffusion models, like Stable Diffusion, were engineered to create images, not to analyze them. However, we explore how their internal representations, learned through the process of image synthesis, contain a surprisingly dense and granular fusion of semantic and spatial knowledge. This work provides a comprehensive overview of the techniques that repurpose these generative models, framing them as a powerful tool to bridge the divide between semantic understanding and spatial precision in open-vocabulary segmentation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+<!-- End paper abstract -->
+
+
+
+<!-- Teaser video-->
+<!-- <section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <! -- TODO: Replace with your teaser video -- >
+      <video poster="" id="tree" autoplay controls muted loop height="100%" preload="metadata">
+        <! -- TODO: Add your video file path here -- >
+        <source src="static/videos/banner_video.mp4" type="video/mp4">
+      </video>
+      <! -- TODO: Replace with your video description -- >
+      <h2 class="subtitle has-text-centered">
+        Aliquam vitae elit ullamcorper tellus egestas pellentesque. Ut lacus tellus, maximus vel lectus at, placerat pretium mi. Maecenas dignissim tincidunt vestibulum. Sed consequat hendrerit nisl ut maximus. 
+      </h2>
+    </div>
+  </div>
+</section> -->
+<!-- End teaser video -->
+
+
+
+<!-- Youtube video -->
+<!-- <section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <! -- Paper video. -- >
+      <h2 class="title is-3">Video Presentation</h2>
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          
+          <div class="publication-video">
+            <! -- TODO: Replace with your YouTube video ID -- >
+            <iframe src="https://www.youtube.com/embed/JkaxUblCGz0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+<!-- End youtube video -->
+
+
+<!-- Video carousel - USEFUL TO ADD OUR MODEL ARCHITECTURE HERE -->
+<!-- <section class="hero is-small">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered">Another Carousel</h2>
+      <div id="results-carousel" class="carousel results-carousel">
+        <div class="item item-video1">
+          <!- - TODO: Add poster image for better preview -- >
+          <video poster="" id="video1" controls muted loop height="100%" preload="metadata">
+            <!- - Your video file here -- >
+            <source src="static/videos/carousel1.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-video2">
+          <!- - TODO: Add poster image for better preview -- >
+          <video poster="" id="video2" controls muted loop height="100%" preload="metadata">
+            <! -- Your video file here -- >
+            <source src="static/videos/carousel2.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-video3">
+          <!- - TODO: Add poster image for better preview -- >
+          <video poster="" id="video3" controls muted loop height="100%" preload="metadata">
+            <!- - Your video file here -- >
+            <source src="static/videos/carousel3.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+<!-- End video carousel -->
+
+
+
+
+
+
+<!-- Paper poster -->
+<!-- <section class="hero is-small is-light">
+  <div class="hero-body">
+    <div class="container">
+      <h2 class="title">Poster</h2>
+
+      <! -- TODO: Replace with your poster PDF -- >
+      <iframe  src="static/pdfs/sample.pdf" width="100%" height="550">
+          </iframe>
+        
+      </div>
+    </div>
+  </section> -->
+<!--End paper poster -->
+
+
+
+<!--BibTex citation -->
+<!-- <section class="section hero is-light" id="BibTeX"> -->
+<section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@misc{spanakis2026occamclassagnostictrainingfreepriorfree,
+      title={OCCAM: Class-Agnostic, Training-Free, Prior-Free and Multi-Class Object Counting}, 
+      author={Michail Spanakis and Iason Oikonomidis and Antonis Argyros},
+      year={2026},
+      eprint={2601.13871},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2601.13871}, 
+}</code></pre>
+    </div>
+</section>
+<!--End BibTex citation -->
+
+
+  <footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Statcounter tracking code -->
+  
+<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+
+    <!-- End of Statcounter Code -->
+
+  </body>
+  </html>
